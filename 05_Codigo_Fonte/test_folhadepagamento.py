@@ -7,11 +7,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 from folhadepagamento import (
+    Colaborador,
     ColaboradorComissionado,
     ColaboradorPadrao,
     ColaboradorProducao,
     SistemaFolha,
     ValidacaoError,
+    validar_nao_negativo,
     ler_float,
     ler_int,
     menu,
@@ -85,6 +87,32 @@ class TestColaboradores(unittest.TestCase):
             with self.subTest(regra=regra):
                 with self.assertRaisesRegex(ValidacaoError, f"^{regra}: o valor informado precisa ser um número válido"):
                     criar_colaborador()
+
+
+class TestExtensibilidade(unittest.TestCase):
+    """RNF004 (aberto/fechado): um tipo novo nasce herdando Colaborador, sem mudar as classes existentes."""
+
+    def test_tipo_novo_herda_descontos_sem_alterar_os_existentes(self):
+        class ColaboradorEstagiario(Colaborador):
+            def __init__(self, matricula, nome, bolsa):
+                super().__init__(matricula, nome)
+                validar_nao_negativo(bolsa, "RN003: O salário base não pode ser negativo.")
+                self.bolsa = bolsa
+
+            def calcular_salario_bruto(self):
+                return self.bolsa
+
+            def to_dict(self):
+                return {"tipo": "Estagiario", "matricula": self.matricula, "nome": self.nome, "bolsa": self.bolsa}
+
+        estagiario = ColaboradorEstagiario("E01", "Eli", 3000)
+
+        self.assertAlmostEqual(estagiario.calcular_inss(), 300)
+        self.assertAlmostEqual(estagiario.calcular_irrf(), 202.50)
+        self.assertAlmostEqual(estagiario.calcular_salario_liquido(), 2497.50)
+        self.assertAlmostEqual(ColaboradorPadrao("P01", "Paula", 3000).calcular_salario_liquido(), 2497.50)
+        with self.assertRaises(ValidacaoError):
+            ColaboradorEstagiario("E02", "Eva", -1)
 
 
 class TestSistemaFolha(unittest.TestCase):

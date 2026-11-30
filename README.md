@@ -46,15 +46,13 @@ Trabalho Integrador (A1 e A3) da unidade curricular Garantia da Qualidade de Sof
 
 ## Como executar
 
-Situação atual (código herdado do T1): só o menu de terminal funciona.
-
-```bash
-python 05_Codigo_Fonte/folhadepagamento.py
-```
+| Forma de uso | Comando |
+|---|---|
+| Interface web (NiceGUI) | `07_Executavel/executar.bat` (Windows) ou `sh 07_Executavel/executar.sh` (Linux e macOS), depois http://localhost:8080 |
+| Menu de terminal | `python 05_Codigo_Fonte/folhadepagamento.py` |
+| API REST (Flask) | `python 05_Codigo_Fonte/app.py` (http://127.0.0.1:5000) |
 
 Os dados são gravados no banco SQLite `05_Codigo_Fonte/financy.db`, criado na primeira execução. Se existir um `colaboradores.json` da versão anterior, ele é importado uma única vez.
-
-A interface web (NiceGUI) abre com `07_Executavel/executar.bat` (Windows) ou `executar.sh` (Linux e macOS), em http://localhost:8080.
 
 ## Como rodar os testes
 

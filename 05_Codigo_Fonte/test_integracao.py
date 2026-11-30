@@ -1,6 +1,6 @@
-"""Testes de integração (artefato 12): API Flask + domínio + persistência em arquivo.
+"""Testes de integração (artefato 12): API Flask + domínio + persistência em SQLite.
 
-Cada teste usa um arquivo JSON temporário; o colaboradores.json real nunca é tocado.
+Cada teste usa um banco SQLite temporário; o financy.db real nunca é tocado.
 Valores esperados vêm dos casos de teste da A1 (P01, C01, R01 e CT019).
 """
 import tempfile
@@ -18,7 +18,7 @@ R01 = {"matricula": "R01", "nome": "Rita", "tipo": "Producao", "salario_base": 1
 class TestApiFolha(unittest.TestCase):
     def setUp(self):
         self.diretorio = tempfile.TemporaryDirectory()
-        self.arquivo = Path(self.diretorio.name) / "colaboradores.json"
+        self.arquivo = Path(self.diretorio.name) / "financy.db"
         self.sistema_original = aplicacao.sistema
         aplicacao.sistema = SistemaFolha(str(self.arquivo))
         self.cliente = aplicacao.app.test_client()
@@ -29,6 +29,24 @@ class TestApiFolha(unittest.TestCase):
 
     def cadastrar(self, dados):
         return self.cliente.post("/api/colaboradores", json=dados)
+
+    def test_valor_nao_finito_e_recusado_e_nada_e_gravado(self):
+        # D05: "NaN" chegava como RN001 (matrícula repetida) e "Infinity" era gravado.
+        for valor in ("NaN", "Infinity"):
+            with self.subTest(valor=valor):
+                resposta = self.cliente.post("/api/colaboradores", data=f'{{"matricula": "X1", "nome": "Ana", "tipo": "Padrao", "salario_base": {valor}}}',
+                                             content_type="application/json")
+                self.assertEqual(resposta.status_code, 400)
+                self.assertIn("RN003", resposta.get_json()["erro"])
+        self.assertEqual(self.cliente.get("/api/colaboradores").get_json(), [])
+
+    def test_pagina_web_mostra_dados_do_usuario_como_texto(self):
+        # D06: nome e matrícula eram interpolados em innerHTML (um nome com <img onerror> executava script).
+        html = self.cliente.get("/").get_data(as_text=True)
+        self.assertNotIn("${c.nome}", html)
+        self.assertNotIn("${c.matricula}", html)
+        self.assertNotIn("tr.innerHTML", html)
+        self.assertIn("textContent = texto", html)
 
     def test_pagina_inicial_e_servida(self):
         resposta = self.cliente.get("/")

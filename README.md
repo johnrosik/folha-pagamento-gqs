@@ -27,6 +27,7 @@ Trabalho Integrador (A1 e A3) da unidade curricular Garantia da Qualidade de Sof
 
 | Pasta | Conteúdo |
 |---|---|
+| `00_Entrega` | Documento completo da A1 e da A3 em PDF e o índice dos entregáveis |
 | `01_Requisitos` | Documento de Visão, ERS, matriz de rastreabilidade |
 | `02_Analise` | Diagramas UML (PlantUML e imagens) |
 | `03_Projeto` | Documento de Arquitetura |

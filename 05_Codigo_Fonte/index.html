@@ -117,7 +117,7 @@
 
     function alternarCampos() {
         const tipo = document.getElementById("tipo").value;
-        document.getElementById("groupSalarioBase").style.display = (tipo === "Producao") ? "none" : "block";
+        document.getElementById("groupSalarioBase").style.display = "block"; // ERS v1.1: os três tipos têm salário base
         document.getElementById("groupVendas").style.display = (tipo === "Comissionado") ? "block" : "none";
         document.getElementById("groupComissao").style.display = (tipo === "Comissionado") ? "block" : "none";
         document.getElementById("groupQtdProduzida").style.display = (tipo === "Producao") ? "block" : "none";
@@ -135,19 +135,28 @@
 
             dados.forEach(c => {
                 totalLiquido += c.liquido;
+                // D06: nome e matrícula vêm do usuário; vão como texto, nunca como HTML.
                 const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td>${c.matricula}</td>
-                    <td>${c.nome}</td>
-                    <td>${c.tipo}</td>
-                    <td>R$ ${c.bruto.toFixed(2)}</td>
-                    <td>R$ ${c.inss.toFixed(2)}</td>
-                    <td>R$ ${c.irrf.toFixed(2)}</td>
-                    <td><strong>R$ ${c.liquido.toFixed(2)}</strong></td>
-                    <td>
-                        <button class="btn-danger" onclick="excluir('${c.matricula}')">Excluir</button>
-                    </td>
-                `;
+                const celula = (texto, negrito) => {
+                    const td = document.createElement("td");
+                    const alvo = negrito ? td.appendChild(document.createElement("strong")) : td;
+                    alvo.textContent = texto;
+                    tr.appendChild(td);
+                };
+                celula(c.matricula);
+                celula(c.nome);
+                celula(c.tipo);
+                celula(`R$ ${c.bruto.toFixed(2)}`);
+                celula(`R$ ${c.inss.toFixed(2)}`);
+                celula(`R$ ${c.irrf.toFixed(2)}`);
+                celula(`R$ ${c.liquido.toFixed(2)}`, true);
+                const acoes = document.createElement("td");
+                const botao = document.createElement("button");
+                botao.className = "btn-danger";
+                botao.textContent = "Excluir";
+                botao.addEventListener("click", () => excluir(c.matricula));
+                acoes.appendChild(botao);
+                tr.appendChild(acoes);
                 tbody.appendChild(tr);
             });
 
@@ -190,7 +199,7 @@
 
     async function excluir(matricula) {
         if (confirm(`Deseja remover o colaborador ${matricula}?`)) {
-            await fetch(`${API_URL}/${matricula}`, { method: "DELETE" });
+            await fetch(`${API_URL}/${encodeURIComponent(matricula)}`, { method: "DELETE" });
             carregarTabela();
         }
     }

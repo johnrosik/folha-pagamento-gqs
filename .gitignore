@@ -5,3 +5,11 @@ venv/
 .pytest_cache/
 .coverage
 htmlcov/
+
+.venv/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Banco local do Financy (criado na primeira execução; os dados de exemplo vêm do colaboradores.json)
+*.db

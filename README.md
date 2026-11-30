@@ -58,7 +58,15 @@ A interface web (NiceGUI) abre com `07_Executavel/executar.bat` (Windows) ou `ex
 
 ## Como rodar os testes
 
-Os testes automatizados (pytest, com cobertura medida por pytest-cov) fazem parte da A3. O comando entra aqui junto com o primeiro teste.
+Dentro de `05_Codigo_Fonte`, com as dependências de `requirements-dev.txt` instaladas:
+
+```
+python -m pytest
+python -m coverage run --branch -m pytest
+python -m coverage report -m --include="app.py,folhadepagamento.py,interface.py"
+```
+
+Na execução de 30/11/2026, 56 testes passaram e a cobertura de linhas e ramos ficou em 97%. O relatório completo está em `04_Testes/Relatorio-de-Execucao-e-Cobertura.md`.
 
 ## Como contribuir
 

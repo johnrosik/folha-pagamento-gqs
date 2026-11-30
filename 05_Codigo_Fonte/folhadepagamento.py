@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import sqlite3
 from abc import ABC, abstractmethod
@@ -12,6 +13,15 @@ from contextlib import closing
 class ValidacaoError(Exception):
     """Exceção lançada quando dados de entrada violam as Regras de Negócio."""
     pass
+
+
+def validar_nao_negativo(valor, mensagem_negativo: str) -> None:
+    """RN003 a RN007. NaN e infinito não são valores válidos (D05): NaN passava por "< 0" e infinito chegava ao banco."""
+    if not math.isfinite(valor):
+        regra = mensagem_negativo.split(":")[0]
+        raise ValidacaoError(f"{regra}: o valor informado precisa ser um número válido.")
+    if valor < 0:
+        raise ValidacaoError(mensagem_negativo)
 
 
 # ==========================================
@@ -58,8 +68,7 @@ class ColaboradorPadrao(Colaborador):
     def __init__(self, matricula: str, nome: str, salario_base: float):
         super().__init__(matricula, nome)
         # RN003: Salário base não pode ser negativo
-        if salario_base < 0:
-            raise ValidacaoError("RN003: O salário base não pode ser negativo.")
+        validar_nao_negativo(salario_base, "RN003: O salário base não pode ser negativo.")
         self.salario_base = salario_base
 
     def calcular_salario_bruto(self) -> float:
@@ -79,12 +88,9 @@ class ColaboradorComissionado(Colaborador):
     def __init__(self, matricula: str, nome: str, salario_base: float, vendas: float, comissao_pct: float):
         super().__init__(matricula, nome)
         # RN003, RN004, RN005
-        if salario_base < 0:
-            raise ValidacaoError("RN003: O salário base não pode ser negativo.")
-        if vendas < 0:
-            raise ValidacaoError("RN004: O valor de vendas não pode ser negativo.")
-        if comissao_pct < 0:
-            raise ValidacaoError("RN005: O percentual de comissão não pode ser negativo.")
+        validar_nao_negativo(salario_base, "RN003: O salário base não pode ser negativo.")
+        validar_nao_negativo(vendas, "RN004: O valor de vendas não pode ser negativo.")
+        validar_nao_negativo(comissao_pct, "RN005: O percentual de comissão não pode ser negativo.")
 
         self.salario_base = salario_base
         self.vendas = vendas
@@ -109,12 +115,9 @@ class ColaboradorProducao(Colaborador):
     def __init__(self, matricula: str, nome: str, salario_base: float, qtd_produzida: int, valor_unidade: float):
         super().__init__(matricula, nome)
         # RN003, RN006, RN007
-        if salario_base < 0:
-            raise ValidacaoError("RN003: O salário base não pode ser negativo.")
-        if qtd_produzida < 0:
-            raise ValidacaoError("RN006: A quantidade produzida não pode ser negativa.")
-        if valor_unidade < 0:
-            raise ValidacaoError("RN007: O valor pago por unidade produzida não pode ser negativo.")
+        validar_nao_negativo(salario_base, "RN003: O salário base não pode ser negativo.")
+        validar_nao_negativo(qtd_produzida, "RN006: A quantidade produzida não pode ser negativa.")
+        validar_nao_negativo(valor_unidade, "RN007: O valor pago por unidade produzida não pode ser negativo.")
 
         self.salario_base = salario_base
         self.qtd_produzida = qtd_produzida

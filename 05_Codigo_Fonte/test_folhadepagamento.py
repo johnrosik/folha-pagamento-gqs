@@ -69,6 +69,23 @@ class TestColaboradores(unittest.TestCase):
                 with self.assertRaises(ValidacaoError):
                     criar_colaborador()
 
+    def test_valores_nao_finitos_sao_rejeitados_com_a_regra_do_campo(self):
+        # D05: NaN passava pela checagem "< 0" e infinito era gravado no banco.
+        nan, inf = float("nan"), float("inf")
+        casos = (
+            ("RN003", lambda: ColaboradorPadrao("013", "Lia", nan)),
+            ("RN003", lambda: ColaboradorPadrao("014", "Mia", inf)),
+            ("RN004", lambda: ColaboradorComissionado("015", "Nei", 0, inf, 0)),
+            ("RN005", lambda: ColaboradorComissionado("016", "Oto", 0, 0, nan)),
+            ("RN006", lambda: ColaboradorProducao("017", "Pia", 0, nan, 0)),
+            ("RN007", lambda: ColaboradorProducao("018", "Rui", 0, 0, inf)),
+        )
+
+        for regra, criar_colaborador in casos:
+            with self.subTest(regra=regra):
+                with self.assertRaisesRegex(ValidacaoError, f"^{regra}: o valor informado precisa ser um número válido"):
+                    criar_colaborador()
+
 
 class TestSistemaFolha(unittest.TestCase):
     def setUp(self):

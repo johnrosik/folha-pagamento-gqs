@@ -485,7 +485,7 @@ def tela_folha(matricula: str | None = None):
             with grade("1fr 250px 150px 150px"):
                 for i, t in enumerate(("Descrição", "Referência", "Proventos", "Descontos")):
                     ui.label(t).classes("cab" + (" dir" if i > 1 else ""))
-                descontos = [("INSS", "10,00%", linha["inss"]), ("IRRF", "7,50% sobre o excedente da base", linha["irrf"])]
+                descontos = [("INSS", "10,00%", linha["inss"]), ("IRRF", "7,50% sobre a base", linha["irrf"])]
                 for desc, ref, valor in proventos_do(c):
                     ui.label(desc).classes("cel")
                     ui.label(ref).classes("cel suave")

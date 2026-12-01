@@ -213,7 +213,7 @@ Use o campo de busca da tela Colaboradores. A busca vale para nome e matrícula.
 | Identificação | Matrícula, Nome, Categoria |
 | Tabela | Descrição, Referência, Proventos, Descontos |
 | Proventos | Salário base. Para Comissionado, "Comissão sobre vendas" com o percentual e o valor de vendas. Para Produção, "Produção" com a quantidade e o valor por unidade |
-| Descontos | INSS (10,00%) e IRRF (7,50% sobre o excedente da base) |
+| Descontos | INSS (10,00%) e IRRF (7,50% sobre a base, quando ela passa de R$ 2.259,20) |
 | Totais | Total de proventos e total de descontos |
 | (=) Salário líquido | Valor a receber |
 

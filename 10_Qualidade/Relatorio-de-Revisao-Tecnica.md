@@ -43,7 +43,7 @@ Presença em reunião: não registrada. Campo a preencher pelo grupo: __________
 | 30/11/2026 17:39 | D05 e D06 corrigidos | PR #34, `f230674` |
 | 30/11/2026 | RNF004 ganha teste: tipo novo herda os descontos (horário não medido) | `08acd4b` |
 
-Observação: a revisão do PR #31 não deixou comentários nem aprovação no GitHub (`reviews` e `comments` vazios, medido em 30/11). O registro dela é o Registro de Defeitos e os commits de correção. Os quatro PRs constam como abertos no GitHub na medição de 30/11; o ramo `main` não os contém.
+Observação: a revisão do PR #31 não deixou comentários nem aprovação no GitHub (`reviews` e `comments` vazios, medido em 30/11). O registro dela é o Registro de Defeitos e os commits de correção. Os quatro PRs foram mesclados no ramo `main` em 30/11, entre 17:57 e 17:58 (medido com `gh pr list --state merged` em 01/12).
 
 ## 3. Não conformidades
 
@@ -131,7 +131,7 @@ Cobertura de linhas e ramos (`04_Testes/evidencias/cobertura-2026-11-30.txt`): 9
 | Atualizar `Relatorio-de-Execucao-e-Cobertura.md` para a execução de 30/11 | Feito em 30/11 | ______________ |
 | Acrescentar cenários de aceitação para D05 e D06 | Feito em 30/11: TA-19 e TA-20 | ______________ |
 | Fechar a issue #25 com link para este relatório | Pendente | ______________ |
-| Mesclar os PRs #31 a #34 | Os quatro constam abertos em 30/11 | ______________ |
+| Mesclar os PRs #31 a #34 | Feito em 30/11: os quatro estão mesclados no `main` | ______________ |
 
 ### 7.2 Itens do texto do Google Doc que não existem no repositório
 
